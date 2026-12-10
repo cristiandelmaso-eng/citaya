@@ -10,8 +10,8 @@ Tener la app completa funcionando en internet, desplegada solo con comandos de C
 ## Criterios de aceptación
 - [x] El backend responde en una URL pública: /api/health → { "status": "ok" }.
 - [x] La base de datos está en la nube y las citas siguen después de redesplegar el backend.
-- [ ] El frontend abre en una URL pública y puede crear, listar y cancelar citas.
-- [ ] El servicio de correos está publicado y los correos llegan desde la app desplegada.
+- [x] El frontend abre en una URL pública y puede crear, listar y cancelar citas.
+- [x] El servicio de correos está publicado y los correos llegan desde la app desplegada.
 - [x] Ningún secreto está escrito en el repositorio.
 - [x] Todos los comandos usados están documentados en docs/deployment.md.
 - [x] Las pruebas de las tres partes pasan antes de desplegar.

@@ -8,4 +8,4 @@
 - [x] T6: Configurar FRONTEND_URL en Railway (CORS)
 - [x] T7: Crear scripts/smoke-test.sh y correrlo contra la URL pública
 - [x] T8: Redesplegar el backend y comprobar que las citas siguen
-- [ ] T9: Verificar los criterios de aceptación y anotar las URLs finales en el README
+- [x] T9: Verificar los criterios de aceptación y anotar las URLs finales en el README
