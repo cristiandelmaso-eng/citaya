@@ -1,0 +1,14 @@
+# Alternativa a XAMPP: MySQL local en el puerto 3306, root sin clave.
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: citaya
+    ports:
+      - "3306:3306"
+    volumes:
+      - citaya-data:/var/lib/mysql
+
+volumes:
+  citaya-data:

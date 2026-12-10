@@ -1,0 +1,11 @@
+name = "citaya-notifier"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+MAIL_FROM = "CitaYa <onboarding@resend.dev>"
+
+# Secretos (no van aquí). Se cargan con:
+#   wrangler secret put NOTIFY_TOKEN
+#   wrangler secret put RESEND_API_KEY
+# En local van en el archivo .dev.vars (ignorado por git).

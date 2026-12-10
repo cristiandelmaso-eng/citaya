@@ -1,0 +1,25 @@
+# Secretos
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Java
+backend/target/
+
+# Node
+node_modules/
+dist/
+coverage/
+
+# Cloudflare
+.wrangler/
+
+# Vercel / Railway
+.vercel/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
