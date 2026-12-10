@@ -16,6 +16,25 @@ describe('AppointmentList', () => {
     expect(screen.getAllByRole('button', { name: 'Cancelar' })).toHaveLength(1)
   })
 
+  it('muestra el resumen de programadas y canceladas', () => {
+    render(<AppointmentList appointments={appointments} onCancel={() => {}} />)
+
+    expect(screen.getByText('1 programada · 1 cancelada')).toBeInTheDocument()
+  })
+
+  it('muestra el día y la hora de la cita', () => {
+    render(<AppointmentList appointments={[appointments[0]]} onCancel={() => {}} />)
+
+    expect(screen.getByText('15')).toBeInTheDocument()
+    expect(screen.getByText(/10:30/)).toBeInTheDocument()
+  })
+
+  it('sin citas muestra un mensaje', () => {
+    render(<AppointmentList appointments={[]} onCancel={() => {}} />)
+
+    expect(screen.getByText(/No hay citas agendadas/)).toBeInTheDocument()
+  })
+
   it('al pulsar "Cancelar" avisa el id de la cita', () => {
     const onCancel = vi.fn()
     render(<AppointmentList appointments={appointments} onCancel={onCancel} />)

@@ -34,4 +34,22 @@ describe('AppointmentForm', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('La fecha debe ser futura')
   })
+
+  it('al agendar con éxito muestra "Cita agendada", limpia el formulario y avisa', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      json: async () => ({ id: 1 }),
+    })
+    const onCreated = vi.fn()
+    render(<AppointmentForm onCreated={onCreated} />)
+
+    fireEvent.change(screen.getByLabelText('Nombre'), { target: { value: 'Ana' } })
+    fireEvent.change(screen.getByLabelText('Correo'), { target: { value: 'ana@example.com' } })
+    fireEvent.change(screen.getByLabelText('Fecha y hora'), { target: { value: '2027-01-15T10:30' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Agendar' }))
+
+    expect(await screen.findByRole('status')).toHaveTextContent('Cita agendada')
+    expect(screen.getByLabelText('Nombre')).toHaveValue('')
+    expect(onCreated).toHaveBeenCalled()
+  })
 })
