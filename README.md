@@ -51,6 +51,6 @@ cd notifier && npm test
 ```
 
 ## URLs desplegadas
-- Frontend: (pendiente)
-- Backend: (pendiente)
-- Worker: (pendiente)
+- Frontend: https://citaya-blond.vercel.app
+- Backend: https://backend-production-d5e82da0.up.railway.app (salud: /api/health)
+- Worker: https://citaya-notifier.citaya-notifier.workers.dev (salud: /health)
